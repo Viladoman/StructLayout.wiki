@@ -1,6 +1,10 @@
-# Struct Layout Configurations
+# Struct Layout Options & Configurations
 
-This is the help section to setup the Extension options. The options page can be opened from: 
+This is the help section to setup the Extension options. 
+
+Because each solution might need different extra parameters and different needs, the parser options with the extra parameters are stored in a file called **StructLayoutSettings.json** next to the solution. 
+
+The options page can be opened from: 
 
 #### Extensions Menu
 ![Extensions](https://github.com/Viladoman/StructLayout/wiki/data/OptionsLocationA.png)
@@ -8,7 +12,7 @@ This is the help section to setup the Extension options. The options page can be
 #### Bottom-left corner in the Tool Window
 ![Extensions](https://github.com/Viladoman/StructLayout/wiki/data/OptionsLocationB.png)
 
-The options will be stored in a file called **StructLayoutSettings.json** next to the solution file and it will contain the following properties: 
+The options contain the following properties: 
 
 | Property                      | Description                                                                                                 | Macros |
 |-------------------------------|-------------------------------------------------------------------------------------------------------------|--------|
@@ -20,6 +24,18 @@ The options will be stored in a file called **StructLayoutSettings.json** next t
 | Enable Warnings               | If true, the clang parser will output the warnings found. |No|
 
 Some fields accept macros in the form *$(MACRO)*. The valid macros will depend on the nature of the solution, check below for allowed macros.
+
+The additional include directories, force includes and preprocessor definitions can be typed in following the same format as the Visual Studio properties (*;* separated).
+Example:
+```
+includePathA;${SolutionDir}Folder/;${ProjectDir}...
+```
+
+The extra arguments will be appended at the end.
+Example:
+```
+-std=c++17 -ftime-trace -I${SolutionDir}Folder/
+```
 
 Remember to use the **Save** button to apply your changes. 
 
@@ -83,3 +99,11 @@ Manual mode is when Automatic Extraction is disabled.
 | SolutionDir   | Solution Directory (Opened folder in case of CMake project)       | 
 | ProjectDir    | Active Project Directory (Opened folder in case of CMake project) | 
 | Configuration | Active Configuration Name                                         |
+
+### Things to consider 
+> :warning: If the project is using PCHs, due to the fact that most of the struct definitions are in header files, the precompiled headers might need to be forced included. 
+
+> :warning: Some big projects use Unity builds or similar. This might lead to ill-formed dependency trees in some files, leading to parsing errors when attempting to parse a single unit.
+
+
+
