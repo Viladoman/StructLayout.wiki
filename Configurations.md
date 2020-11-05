@@ -1,10 +1,14 @@
 # Struct Layout Configurations
 
-This is the help section to setup the Extension options. The options window can be opened from the Extensions tab or at the bottom left of the Struct Layout Tool window: 
-![Extensions](https://github.com/Viladoman/StructLayout/wiki/data/OptionsLocationA.png?raw=true)
-![Extensions](https://github.com/Viladoman/StructLayout/wiki/data/OptionsLocationB.png?raw=true)
+This is the help section to setup the Extension options. The options page can be opened from: 
 
-The options will be stored in a file called *StructLayoutSettings.json* next to the solution file.
+#### Extensions Menu
+![Extensions](https://github.com/Viladoman/StructLayout/wiki/data/OptionsLocationA.png)
+
+#### Bottom-left corner in the Tool Window
+![Extensions](https://github.com/Viladoman/StructLayout/wiki/data/OptionsLocationB.png)
+
+The options will be stored in a file called **StructLayoutSettings.json** next to the solution file and it will contain the following properties: 
 
 | Property                      | Description                                                                                                 | Macros |
 |-------------------------------|-------------------------------------------------------------------------------------------------------------|--------|
@@ -17,27 +21,65 @@ The options will be stored in a file called *StructLayoutSettings.json* next to 
 
 Some fields accept macros in the form *$(MACRO)*. The valid macros will depend on the nature of the solution, check below for allowed macros.
 
+Remember to use the **Save** button to apply your changes. 
+
 ## Projects
 
 ### Visual Studio Projects
 
 For Visual Studio Projects the Automatic Extraction extracts: 
-- Active Project: 
+- Active Configuration: x64 or x86
+- Active Project Properties: VC++ Directories -> Include Directories
+- Active Project Properties: VC++ Directories -> Exclude Directories
+- Active Project Properties: C/C++ -> Language -> C++ Language Standard 
+- Active Project Properties: C/C++ -> General -> Additional Include Directories
+- Active Project Properties: C/C++ -> Preprocessor -> Preprocessor Definitions
+- Active Project Properties: Advanced -> Forced Include File
+- Active Project Properties: NMake -> Additional Include Directories
+- Active Project Properties: NMake -> Additional Force Includes 
+- Active Project Properties: NMake -> Additional Preprocessor Definitions 
+- Active File Properties: C/C++ -> General -> Additional Include Directories
+- Active File Properties: C/C++ -> Preprocessor -> Preprocessor Definitions
+- Active File Properties: Advanced -> Forced Include File
 
 **Macros available**: All MSBuild macros.
-
-### CMake Projects
-
-CMake auto detection is still [work in progress](https://github.com/Viladoman/StructLayout/projects/3#card-48491709). Feel free to join the discussion. 
-
-At the moment this behaves exactly like the [Manual]() mode;
 
 ### Unreal Engine 4 
 
 When dealing with UE4 projects you also have the following extra macros available: 
 
-//insert table here. 
+| Name          | Description                                                       |
+|---------------|-------------------------------------------------------------------|
+| UE4ModuleName | Fetches the Name of the module that contains the Active File. This is done by moving up folders until finding a folder with a matching **.Build.cs**. *This assumption might be wrong, please feel free to add an issue if there is a better way to detect this.*  |
+
+The recommended default configuration is the following: 
+
+| Property                      | Value |
+|-------------------------------|-------|
+| Automatic Extraction          | Yes   |
+| Extra Preprocessor Defintions | UNREAL_CODE_ANALYZER |
+| Extra Include Dirs            | |
+| Extra Force Includes          | $(SolutionDir)Engine\Intermediate\Build\Win64\UE4Editor\Development\$(UE4ModuleName)\Definitions.$(UE4ModuleName).h |
+| Extra Parser Args             | |
+| Enable Warnings               | |
+
+Can also be downloaded directly from [here](https://github.com/Viladoman/StructLayout/wiki/configs/UE4/StructLayoutSettings.json).
+
+### CMake Projects
+
+CMake auto detection is still [work in progress](https://github.com/Viladoman/StructLayout/projects/3#card-48491709). Feel free to join the [discussion](https://github.com/Viladoman/StructLayout/issues/2). 
+
+At the moment this behaves exactly like the [Manual](https://github.com/Viladoman/StructLayout/wiki/Configurations#manual) mode;
+
+**Macros available**: Same as [Manual](https://github.com/Viladoman/StructLayout/wiki/Configurations#manual) mode.
 
 ### Manual
 
-//available macros table
+Manual mode is when Automatic Extraction is disabled. 
+
+**Macros available**: 
+| Name          | Description                                                       |
+|---------------|-------------------------------------------------------------------|
+| SolutionDir   | Solution Directory (Opened folder in case of CMake project)       | 
+| ProjectDir    | Active Project Directory (Opened folder in case of CMake project) | 
+| Configuration | Active Configuration Name                                         |
