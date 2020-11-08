@@ -39,11 +39,11 @@ Example:
 
 Remember to use the **Save** button to apply your changes. 
 
+## Projects
+
 > :warning: If the project is using PCHs, due to the fact that most of the struct definitions are in header files, the precompiled headers might need to be forced included. 
 
 > :warning: Some big projects use Unity builds or similar. This might lead to ill-formed dependency trees in some files, leading to parsing errors when attempting to parse a single unit.
-
-## Projects
 
 ### Visual Studio Projects
 
