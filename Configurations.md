@@ -85,13 +85,7 @@ Can also be downloaded directly from [here](https://github.com/Viladoman/StructL
 
 CMake auto detection is still [work in progress](https://github.com/Viladoman/StructLayout/projects/3#card-48491709). Feel free to join the [discussion](https://github.com/Viladoman/StructLayout/issues/2). 
 
-At the moment this behaves exactly like the [Manual](https://github.com/Viladoman/StructLayout/wiki/Configurations#manual) mode;
-
-**Macros available**: Same as [Manual](https://github.com/Viladoman/StructLayout/wiki/Configurations#manual) mode.
-
-### Manual
-
-Manual mode is when Automatic Extraction is disabled. 
+Due to the fact that the project does not have an explicit VS project, the MSBuild macros can't be queried, still a small subset has been implemented:
 
 **Macros available**: 
 | Name          | Description                                                       |
