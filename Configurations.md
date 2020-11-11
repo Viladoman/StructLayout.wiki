@@ -94,7 +94,5 @@ Due to the fact that the project does not have an explicit VS project, the MSBui
 **Macros available**: 
 | Name          | Description                                                       |
 |---------------|-------------------------------------------------------------------|
-| SolutionDir   | Solution Directory (Opened folder in case of CMake project)       | 
-| ProjectDir    | Active Project Directory (Opened folder in case of CMake project) | 
-| Configuration | Active Configuration Name                                         |
-
+| SolutionDir   | Opened folder path                                                | 
+| ProjectDir    | Opened folder path                                                | 
