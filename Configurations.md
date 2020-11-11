@@ -95,4 +95,3 @@ Due to the fact that the project does not have an explicit VS project, the MSBui
 | Name          | Description                                                       |
 |---------------|-------------------------------------------------------------------|
 | SolutionDir   | Opened folder path                                                | 
-| ProjectDir    | Opened folder path                                                | 
