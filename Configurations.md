@@ -43,6 +43,8 @@ Remember to use the **Save** button to apply your changes.
 
 > :warning: If the project is using PCHs, due to the fact that most of the struct definitions are in header files, the precompiled headers might need to be forced included. 
 
+> :warning: Structs within inline files (**.inl**) might not work due their nature. Being usually part of another header file, the inline file itself may lack dependency information. 
+
 > :warning: Some big projects use Unity builds or similar. This might lead to ill-formed dependency trees in some files, leading to parsing errors when attempting to parse a single unit.
 
 ### Visual Studio Projects
@@ -87,7 +89,11 @@ Can also be downloaded directly from [here](https://github.com/Viladoman/StructL
 
 ### CMake Projects
 
-CMake auto detection is still [work in progress](https://github.com/Viladoman/StructLayout/projects/3#card-48491709). Feel free to join the [discussion](https://github.com/Viladoman/StructLayout/issues/2). 
+When dealing with CMake projects within Visual Studio add the CMake flag **CMAKE_EXPORT_COMPILE_COMMANDS** / **-DCMAKE_EXPORT_COMPILE_COMMANDS=1** and make the extension settings field point to it. 
+
+Whenever a file is queried, the app will parse the commands list trying to find the best candidate file to extract the parameters from. Cpp files should just pick the same translation unit commands, but header files will try to match a similar file in the same directory or with the same name. 
+
+*This is an assumption that should work for most of the use cases but it is not guarantee. If anyone has a better solution I would love to hear about it.*
 
 Due to the fact that the project does not have an explicit VS project, the MSBuild macros can't be queried, still a small subset has been implemented:
 
@@ -95,3 +101,5 @@ Due to the fact that the project does not have an explicit VS project, the MSBui
 | Name          | Description                                                       |
 |---------------|-------------------------------------------------------------------|
 | SolutionDir   | Opened folder path                                                | 
+
+**I would love to have an Active Configuration macro here to have the setup more context responsive, but I have been unable to extract this information from the VS Extensibility SDK**
