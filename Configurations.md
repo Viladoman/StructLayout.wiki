@@ -66,6 +66,8 @@ For Visual Studio Projects the Automatic Extraction extracts:
 
 **Macros available**: All MSBuild macros.
 
+There is a basic Visual Studio solution for testing at [TestProjects/Regular](https://github.com/Viladoman/StructLayout/tree/main/TestProjects/Regular)
+
 ### Unreal Engine 4 
 
 When dealing with UE4 projects you also have the following extra macros available: 
@@ -101,5 +103,6 @@ Due to the fact that the project does not have an explicit VS project, the MSBui
 | Name          | Description                                                       |
 |---------------|-------------------------------------------------------------------|
 | SolutionDir   | Opened folder path                                                | 
+| Configuration | The name of the active configuration                              |
 
-**I would love to have an Active Configuration macro here to have the setup more context responsive, but I have been unable to extract this information from the VS Extensibility SDK**
+There is a basic CMake project for testing at [TestProjects/CMake](https://github.com/Viladoman/StructLayout/tree/main/TestProjects/CMake)
