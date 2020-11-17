@@ -70,6 +70,8 @@ There is a basic Visual Studio solution for testing at [TestProjects/Regular](ht
 
 ### Unreal Engine 4 
 
+**THIS SETUP ONLY WORKS FOR UE4.sln** - A different approach is on the works at the moment.
+
 When dealing with UE4 projects you also have the following extra macros available: 
 
 | Name          | Description                                                       |
