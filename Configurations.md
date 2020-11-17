@@ -78,22 +78,29 @@ When dealing with UE4 projects you also have the following extra macros availabl
 
 The recommended default configuration is the following: 
 
-| Property                      | Value |
-|-------------------------------|-------|
-| Automatic Extraction          | Yes   |
-| Extra Preprocessor Defintions | UNREAL_CODE_ANALYZER |
-| Extra Include Dirs            | |
-| Extra Force Includes          | $(SolutionDir)Engine\Intermediate\Build\Win64\UE4Editor\Development\$(UE4ModuleName)\Definitions.$(UE4ModuleName).h |
-| Extra Parser Args             | |
-| Enable Warnings               | |
+```
+Automatic Extraction: Yes
+Extra Preprocessor Defintions: UNREAL_CODE_ANALYZER
+Extra Force Includes: $(SolutionDir)Engine\Intermediate\Build\Win64\UE4Editor\Development\$(UE4ModuleName)\Definitions.$(UE4ModuleName).h 
+```
 
 Can also be downloaded directly from [here](https://github.com/Viladoman/StructLayout/wiki/configs/UE4/StructLayoutSettings.json).
 
 ### CMake Projects
 
-When dealing with CMake projects within Visual Studio add the CMake flag **CMAKE_EXPORT_COMPILE_COMMANDS** / **-DCMAKE_EXPORT_COMPILE_COMMANDS=1** and make the extension settings field point to it. 
+When dealing with CMake projects within Visual Studio add the following CMake flag: 
 
-Whenever a file is queried, the app will parse the commands list trying to find the best candidate file to extract the parameters from. Cpp files should just pick the same translation unit commands, but header files will try to match a similar file in the same directory or with the same name. 
+**CMAKE_EXPORT_COMPILE_COMMANDS** / **-DCMAKE_EXPORT_COMPILE_COMMANDS=1** 
+
+The Extension needs to be able to find those compile commands, it will try to figure out its location automatically, but it can also be set explicitly in the [options window](https://github.com/Viladoman/StructLayout/wiki/Configurations#extensions-menu).
+
+The visual studio default configuration is the following: 
+```
+Automatic Extraction: Yes
+CMake Commands File: $(SolutionDir)out\build\$(Configuration)\compile_commands.json
+```
+
+Whenever a file is queried, the app will parse the compile commands list trying to find the best candidate file to extract the parameters from. Cpp files should just pick the same translation unit commands, but header files will try to match a similar file in the same directory or with the same name. 
 
 *This is an assumption that should work for most of the use cases but it is not guarantee. If anyone has a better solution I would love to hear about it.*
 
