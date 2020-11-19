@@ -101,6 +101,7 @@ The visual studio default configuration is the following:
 Automatic Extraction: Yes
 CMake Commands File: $(SolutionDir)out\build\$(Configuration)\compile_commands.json
 ```
+You can find it also [here](https://github.com/Viladoman/StructLayout/blob/main/TestProjects/CMake/StructLayoutSettings.json).
 
 Whenever a file is queried, the app will parse the compile commands list trying to find the best candidate file to extract the parameters from. Cpp files should just pick the same translation unit commands, but header files will try to match a similar file in the same directory or with the same name. 
 
