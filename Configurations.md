@@ -70,23 +70,13 @@ There is a basic Visual Studio solution for testing at [TestProjects/Regular](ht
 
 ### Unreal Engine 4 
 
-**THIS SETUP ONLY WORKS FOR UE4.sln** - A different approach is on the works at the moment.
-
 When dealing with UE4 projects you also have the following extra macros available: 
 
 | Name          | Description                                                       |
 |---------------|-------------------------------------------------------------------|
 | UE4ModuleName | Fetches the Name of the module that contains the Active File. This is done by moving up folders until finding a folder with a matching **.Build.cs**. *This assumption might be wrong, please feel free to add an issue if there is a better way to detect this.*  |
 
-The recommended default configuration is the following: 
-
-```
-Automatic Extraction: Yes
-Extra Preprocessor Defintions: UNREAL_CODE_ANALYZER
-Extra Force Includes: $(SolutionDir)Engine\Intermediate\Build\Win64\UE4Editor\Development\$(UE4ModuleName)\Definitions.$(UE4ModuleName).h 
-```
-
-Can also be downloaded directly from [here](https://github.com/Viladoman/StructLayout/wiki/configs/UE4/StructLayoutSettings.json).
+More information about Unreal Engine 4 setup and issues [here](https://github.com/Viladoman/StructLayout/wiki/Unreal-Engine-4-Configuration).
 
 ### CMake Projects
 
