@@ -42,4 +42,4 @@ Open the LayoutParser solution found at *LayoutParser/LayoutParser.sln* and buil
 
 ## Generate the VSIX 
 Open and build the solution found at *StructLayout/StructLayout.sln*.
-There are also sample projects for testing at *TestProjects/*.
+There are also sample projects for testing at [TestProjects/](https://github.com/Viladoman/StructLayout/tree/main/TestProjects).
