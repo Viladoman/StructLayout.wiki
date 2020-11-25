@@ -1,8 +1,0 @@
-{
-  "AutomaticExtraction": true,
-  "AdditionalPreprocessorDefinitions": "UNREAL_CODE_ANALYZER",
-  "AdditionalIncludeDirs": "",
-  "AdditionalForceIncludes": "$(SolutionDir)Engine\\Intermediate\\Build\\Win64\\UE4Editor\\Development\\$(UE4ModuleName)\\Definitions.$(UE4ModuleName).h",
-  "AdditionalCommandLine": "",
-  "EnableWarnings": false
-}
