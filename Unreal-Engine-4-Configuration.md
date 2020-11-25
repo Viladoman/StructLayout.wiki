@@ -6,6 +6,10 @@ The extension has specific code to detect an Unreal project and perform the need
 
 When processing a query in Unreal it will perform the regular steps for a Visual Studio project plus some extra Unreal specific steps, like Module extraction and PCH alias generation.
 
+## Unity builds
+
+Unreal uses Unity files in order to build faster. This might lead to some missing **#include** dependencies in some of the files making a single file parsing fail while the overall compilation still works.
+
 ## Issue with PrimaryAssetId operator == and != 
 
 There is a compilation error that occurs at the PrimaryAssetId.h with the operator == and !=. There is already a [pull request](https://github.com/EpicGames/UnrealEngine/pull/7547) to fix it on the Unreal Engine repository.
