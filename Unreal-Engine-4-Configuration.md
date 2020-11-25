@@ -1,9 +1,10 @@
-#Unreal Engine 4 Configuration
+# Unreal Engine 4 Configuration
 
-In this page we will show how to use [Struct Layout](https://github.com/Viladoman/StructLayout) with Unreal Engine 4 projects.
+In this page we will show how to use [Struct Layout](https://github.com/Viladoman/StructLayout) with Unreal Engine 4 projects and any known steps for troubleshooting.
 
-TODO ~ WIP - Add Extra steps done for unreal projects
-TODO ~ WIP - PCH explanation
+The extension has specific code to detect an Unreal project and perform the needed steps to extract all the needed information to parse properly the files. Of course, each project can have its own nuances, because of that configuration tweaks can be done in the [Extension Options window](https://github.com/Viladoman/StructLayout/wiki/Configurations). 
+
+When processing a query in Unreal it will perform the regular steps for a Visual Studio project plus some extra Unreal specific steps, like Module extraction and PCH alias generation.
 
 ## Issue with PrimaryAssetId operator == and != 
 
@@ -43,3 +44,7 @@ bool operator!=(const FPrimaryAssetType& Other) const
 	return Name != Other.Name;
 }
 ```
+
+## PCH Alias 
+
+Unreal generates some pch files inside the **Intermediate** folder. Those are not compatible with clang, but clang will try to use them and failing in the process. Because of that, when this situation happens, the extension will create an alias for the given force included file with the prefix **SL_** inside the same folder.  
