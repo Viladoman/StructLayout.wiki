@@ -1,6 +1,6 @@
 # Building the VSIX 
 
-Struct Layout uses llvm and clang libtooling to parse the C++ files and extract the requested memory layouts. This means that the C# VSIX extension uses an unmanaged DLL that we will need to compile first. 
+Struct Layout uses llvm and clang libtooling to parse the C++ files and extract the requested memory layouts. This means that the C# VSIX extension uses an unmanaged DLL that we will need to compile first. If there is only interest in modifying the VSIX itself, an already built Dll can be found in the [releases](https://github.com/Viladoman/StructLayout/releases).
 
 ## Generate the LayoutParser.dll
 
