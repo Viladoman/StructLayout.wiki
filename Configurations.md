@@ -1,5 +1,3 @@
-# Struct Layout Options & Configurations
-
 This is the help section to setup the Extension options. 
 
 Because each solution might need different extra parameters and different needs, the parser options with the extra parameters are stored in a file called **StructLayoutSettings.json** next to the solution. 
