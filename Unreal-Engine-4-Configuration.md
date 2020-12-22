@@ -1,5 +1,3 @@
-# Unreal Engine 4 Configuration
-
 In this page we will show how to use [Struct Layout](https://github.com/Viladoman/StructLayout) with Unreal Engine 4 projects and any known steps for troubleshooting.
 
 The extension has specific code to detect an Unreal project and perform the needed steps to extract all the needed information to parse properly the files. Of course, each project can have its own nuances, because of that configuration tweaks can be done in the [Extension Options window](https://github.com/Viladoman/StructLayout/wiki/Configurations). 
