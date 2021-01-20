@@ -4,11 +4,18 @@ Struct Layout uses llvm and clang libtooling to parse the C++ files and extract 
 
 ### Download llvm-project
 First step would be to get the llvm-project with clang. 
-There is more detailed information on how to set it up at the [Getting Started with Clang](https://clang.llvm.org/get_started.html) page.
+
+For simplicity, it is recommended to place the llvm project in the `<github-root>/llvm-project` folder. (this is where the layout parser project will seek the includes and libraries).
+
+There is more detailed information on how to set it up at the [Getting Started with Clang](https://clang.llvm.org/get_started.html) page. The command line that needs to be run inside the `llvm-project` folder is:
+
+```
+mkdir build
+cd build
+cmake -DLLVM_ENABLE_PROJECTS=clang -G "Visual Studio 16 2019" -A Win32 -Thost=x64 ..\llvm
+```
 
 **Important:** Because Visual Studio operates on 32 bits, it is important to generate the llvm projects for 32 bits or the dll won't be compatible.
-
-For simplicity, it is recommended to place the llvm project in the *StructLayout/llvm-project* folder'.
 
 ### Modify 
 In order to be able to retrieve the stdout/stderr from llvm, one little modification has been made to **llvm::raw_fd_ostream**. 
