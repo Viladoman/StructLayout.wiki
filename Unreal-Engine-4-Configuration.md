@@ -10,42 +10,8 @@ Unreal uses Unity files in order to build faster. This might lead to some missin
 
 ## Issue with PrimaryAssetId operator == and != 
 
-There is a compilation error that occurs at the PrimaryAssetId.h with the operator == and !=. There is already a [pull request](https://github.com/EpicGames/UnrealEngine/pull/7547) to fix it on the Unreal Engine repository.
-
-The error looks like this:
-```
-D:\Code\Unreal\Engine\Source\Runtime\CoreUObject\Public/UObject/PrimaryAssetId.h:34:15: error: use of overloaded operator '==' is ambiguous (with operand types 'const FName' and 'const FPrimaryAssetType')
-                return Name == Other;
-                       ~~~~ ^  ~~~~~
-```
-
-Meanwhile, the fix is to replace in *Engine\Source\Runtime\CoreUObject\Public\UObject\PrimaryAssetId.h*: 
-
-```
-bool operator==(const FPrimaryAssetType& Other) const
-{
-	return Name == Other;
-}
-
-bool operator!=(const FPrimaryAssetType& Other) const
-{
-	return Name != Other;
-}
-```
-
-for 
-
-```
-bool operator==(const FPrimaryAssetType& Other) const
-{
-	return Name == Other.Name;
-}
-
-bool operator!=(const FPrimaryAssetType& Other) const
-{
-	return Name != Other.Name;
-}
-```
+There is a compilation error that occurs at the PrimaryAssetId.h with the operator == and !=. 
+This issue should already be fixed in current versions of UE4. In case you still see it, the fix can be seen at the [pull request](https://github.com/EpicGames/UnrealEngine/pull/7547).
 
 ## PCH Alias 
 
