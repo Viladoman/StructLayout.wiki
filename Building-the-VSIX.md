@@ -1,6 +1,6 @@
 Struct Layout uses llvm and clang libtooling to parse the C++ files and extract the requested memory layouts. This means that the C# VSIX extension uses an external application that will need to be compiled first. 
 
-## Generate the LayoutParser.dll
+## Generate the LayoutParser
 
 ### Download llvm-project
 First step would be to get the [llvm-project with clang](https://github.com/llvm/llvm-project/releases). 
@@ -15,7 +15,7 @@ cd build
 cmake -DLLVM_ENABLE_PROJECTS=clang -G "Visual Studio 16 2019" -A x64 -Thost=x64 ..\llvm
 ```
 
-### Build LayoutParser executable
+### Build LayoutParser
 Open the LayoutParser solution found at *LayoutParser/LayoutParser.sln* and build on *Release*. 
 
 ## Generate the VSIX 
