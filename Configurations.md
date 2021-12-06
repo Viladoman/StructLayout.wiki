@@ -20,6 +20,7 @@ The options contain the following properties:
 | Extra Force Includes          | Additional files to force include on top of the auto extracted form the project configuration. |Yes|
 | Extra Parser Args             | Additional command line arguments passed in to the clang parser. |Yes|
 | Enable Warnings               | If true, the clang parser will output the warnings found. |No|
+| Parser Output Folder          | The folder where the layout parser will generate the parsing results. Defaults to *$(ExtensionInstallationDir)Generated\*. |Yes|
 
 Some fields accept macros in the form *$(MACRO)*. The valid macros will depend on the nature of the solution, check below for allowed macros.
 
@@ -104,3 +105,11 @@ Due to the fact that the project does not have an explicit VS project, the MSBui
 | Configuration | The name of the active configuration                              |
 
 There is a basic CMake project for testing at [TestProjects/CMake](https://github.com/Viladoman/StructLayout/tree/main/TestProjects/CMake)
+
+### Extra Macros
+
+This custom extra macros can be used by any configuration mode: 
+
+| Name                     | Description                                                    | 
+|--------------------------|----------------------------------------------------------------|
+| ExtensionInstallationDir | Folder where this extension got installed in the local machine |
