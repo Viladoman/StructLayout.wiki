@@ -2,5 +2,5 @@ Welcome to the **Struct Layout** Documentation
 
 ### Contents
 - [Configurations and Options](https://github.com/Viladoman/StructLayout/wiki/Configurations)
-- [Working Unreal Engine](https://github.com/Viladoman/StructLayout/wiki/Unreal-Engine-4-Configuration)
+- [Working Unreal Engine](https://github.com/Viladoman/StructLayout/wiki/Unreal-Engine-Configuration)
 - [Building the VSIX](https://github.com/Viladoman/StructLayout/wiki/Building-the-VSIX)
