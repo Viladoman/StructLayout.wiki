@@ -10,6 +10,16 @@ The options page can be opened from:
 #### Bottom-left corner in the Tool Window
 ![Extensions](https://github.com/Viladoman/StructLayout/wiki/data/OptionsLocationB.png)
 
+Remember to use the **Save** button to apply your changes. 
+
+# Extractors
+
+The first thing to consider is what layout extraction tool to use. This can be changed using the *Extraction Tool* dropdown: 
+
+## Clang
+
+This option will use a Clang Libtooling application. This will basically parse the code using a Clang compiler and extracting the layout data from the Clang AST (Abstract Syntax Tree). This means that the code must fully compile in Clang.
+
 The options contain the following properties: 
 
 | Property                      | Description                                                                                                 | Macros |
@@ -22,8 +32,6 @@ The options contain the following properties:
 | Enable Warnings               | If true, the clang parser will output the warnings found. |No|
 | Parser Output Folder          | The folder where the layout parser will generate the parsing results. Defaults to *$(ExtensionInstallationDir)Generated\*. |Yes|
 
-Some fields accept macros in the form *$(MACRO)*. The valid macros will depend on the nature of the solution, check below for allowed macros.
-
 The additional include directories, force includes and preprocessor definitions can be typed in following the same format as the Visual Studio properties (*;* separated).
 Example:
 ```
@@ -33,12 +41,8 @@ includePathA;${SolutionDir}Folder/;${ProjectDir}...
 The extra arguments will be appended at the end.
 Example:
 ```
--std=c++17 -ftime-trace -I${SolutionDir}Folder/
+-ftime-trace -I${SolutionDir}Folder/
 ```
-
-Remember to use the **Save** button to apply your changes. 
-
-## Projects
 
 > :warning: If the project is using PCHs, due to the fact that most of the struct definitions are in header files, the precompiled headers might need to be forced included. 
 
@@ -49,7 +53,7 @@ Remember to use the **Save** button to apply your changes.
 ### Visual Studio Projects
 
 For Visual Studio Projects the Automatic Extraction extracts: 
-- Active Configuration: x64 or x86
+- Active Configuration: x64/x86, C++ standard version, Working Directory...
 - Active Project Properties: VC++ Directories -> Include Directories
 - Active Project Properties: VC++ Directories -> Exclude Directories
 - Active Project Properties: C/C++ -> Language -> C++ Language Standard 
@@ -63,21 +67,15 @@ For Visual Studio Projects the Automatic Extraction extracts:
 - Active File Properties: C/C++ -> Preprocessor -> Preprocessor Definitions
 - Active File Properties: Advanced -> Forced Include File
 
-**Macros available**: All MSBuild macros.
-
 There is a basic Visual Studio solution for testing at [TestProjects/Regular](https://github.com/Viladoman/StructLayout/tree/main/TestProjects/Regular)
 
-### Unreal Engine 4 
+### Unreal Engine Projects
 
-When dealing with UE4 projects you also have the following extra macros available: 
-
-| Name          | Description                                                       |
-|---------------|-------------------------------------------------------------------|
-| UE4ModuleName | Fetches the Name of the module that contains the Active File. This is done by moving up folders until finding a folder with a matching **.Build.cs**. *This assumption might be wrong, please feel free to add an issue if there is a better way to detect this.*  |
+Unreal engine projects and build modules are handled natively if the automatic extraction is enabled allowing the find all relevant context from the build module.
 
 More information about Unreal Engine 4 setup and issues [here](https://github.com/Viladoman/StructLayout/wiki/Unreal-Engine-4-Configuration).
 
-### CMake Projects
+#### CMake Projects
 
 When dealing with CMake projects within Visual Studio add the following CMake flag: 
 
@@ -96,15 +94,45 @@ Whenever a file is queried, the app will parse the compile commands list trying 
 
 *This is an assumption that should work for most of the use cases but it is not guarantee. If anyone has a better solution I would love to hear about it.*
 
+There is a basic CMake project for testing at [TestProjects/CMake](https://github.com/Viladoman/StructLayout/tree/main/TestProjects/CMake)
+
+## PDB
+
+This tool takes advantage to the fact that the pdb (program database) will most likely contain all the layout information for all user defined types.
+
+| Property                      | Description                                                                                                 | Macros |
+|-------------------------------|-------------------------------------------------------------------------------------------------------------|--------|
+| Automatic Extraction          | If true, it will try to extract the pdb location from the current project configuration                     | No     |
+| PDB Location                  | This will specify where to find the pdb file to query. If empty if will default to: **$(OutDir)$(TargetName).pdb** | Yes |
+
+> :warning: PDB need to be up to date, this means that code must be built before performing any query. 
+
+> :warning: The PDBs line location does not provide full start/end span. This means that queries to the actual extractor must happen at the first line of the type definition. The extension will try to use the internal Visual Studio Code model information to automatically get the first line, but this might fail if intellisense is disabled. 
+ 
+# Macros
+
+Some fields accept macros in the form *$(MACRO)*. The valid macros will depend on the nature of the solution, check below for allowed macros.
+
+### Visual Studio Projects
+
+When dealing with Visual Studio projects all the MSBuild macros are available.
+
+### Unreal Engine 4 
+
+When dealing with UE4 projects you also have the following extra macros available: 
+
+| Name          | Description                                                       |
+|---------------|-------------------------------------------------------------------|
+| UE4ModuleName | Fetches the Name of the module that contains the Active File. This is done by moving up folders until finding a folder with a matching **.Build.cs**. *This assumption might be wrong, please feel free to add an issue if there is a better way to detect this.*  |
+
+### CMake projects
+
 Due to the fact that the project does not have an explicit VS project, the MSBuild macros can't be queried, still a small subset has been implemented:
 
-**Macros available**: 
 | Name          | Description                                                       |
 |---------------|-------------------------------------------------------------------|
 | SolutionDir   | Opened folder path                                                | 
 | Configuration | The name of the active configuration                              |
-
-There is a basic CMake project for testing at [TestProjects/CMake](https://github.com/Viladoman/StructLayout/tree/main/TestProjects/CMake)
 
 ### Extra Macros
 
