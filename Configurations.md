@@ -110,7 +110,9 @@ This tool takes advantage to the fact that the pdb (program database) will most 
 > :warning: The PDB need to be up to date, this means that code must be built before performing any query. 
 
 > :warning: The PDBs line location does not provide full start/end span. This means that queries to the actual extractor must happen at the first line of the type definition. The extension will try to use the internal Visual Studio Code model information to automatically get the first line, but this might fail if intellisense is disabled. 
- 
+
+> :warning: When dealing with Virtual inheritance there were some assumptions that had to be made in order to display the correct final type layout. There might be some inconsistencies in those.
+
 # Macros
 
 Some fields accept macros in the form *$(MACRO)*. The valid macros will depend on the nature of the solution, check below for allowed macros.
