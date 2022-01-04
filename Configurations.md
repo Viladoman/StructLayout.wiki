@@ -12,7 +12,7 @@ The options page can be opened from:
 
 Remember to use the **Save** button to apply your changes. 
 
-# Extractors
+# Extraction Tools
 
 The first thing to consider is what layout extraction tool to use. This can be changed using the *Extraction Tool* dropdown: 
 
@@ -105,7 +105,9 @@ This tool takes advantage to the fact that the pdb (program database) will most 
 | Automatic Extraction          | If true, it will try to extract the pdb location from the current project configuration                     | No     |
 | PDB Location                  | This will specify where to find the pdb file to query. If empty if will default to: **$(OutDir)$(TargetName).pdb** | Yes |
 
-> :warning: PDB need to be up to date, this means that code must be built before performing any query. 
+> :warning: The PDB must contain the user defined type information. This means that the project needs to be set so the debug information is present in the pdb and not in the object files. Still, some structures might not be present.
+
+> :warning: The PDB need to be up to date, this means that code must be built before performing any query. 
 
 > :warning: The PDBs line location does not provide full start/end span. This means that queries to the actual extractor must happen at the first line of the type definition. The extension will try to use the internal Visual Studio Code model information to automatically get the first line, but this might fail if intellisense is disabled. 
  
