@@ -15,11 +15,11 @@ cd build
 cmake -DLLVM_ENABLE_PROJECTS=clang -G "Visual Studio 16 2019" -A x64 -Thost=x64 ..\llvm
 ```
 
-### Build ClangLayout
+### Build ClangLayout executable
 Open the ClangLayout solution found at *Parsers/ClangLayout/ClangLayout.sln* and build on *Release*. 
 
-## Generate the PDBLayout executable
-Open the PDBLayout solution found at *Parsers/PDBLayout/PDBLayout .sln* and build on *Release*.
+### Build the PDBLayout executable
+Open the PDBLayout solution found at *Parsers/PDBLayout/PDBLayout.sln* and build on *Release*.
 
 ## Generate the VSIX 
 Open and build the solution found at *StructLayout/StructLayout.sln*.
